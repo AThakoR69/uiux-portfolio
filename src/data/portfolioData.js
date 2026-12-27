@@ -237,7 +237,7 @@ export const EDUCATION_TIMELINE = [
     id: 'bca',
     period: 'Completed: 2025.',
     degree: 'Bachelor of Computer Applications (BCA)',
-    institution: 'G.D. Modi College',
+    institution: 'Smt B.K.MEHTA (IT CENTRE) BCA College, Palanpur',
     note: null,
     current: false,
   },
