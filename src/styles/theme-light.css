@@ -1,0 +1,299 @@
+/* Performance guard: disable expensive blur/backdrop-filter compositing on mobile & tablets */
+@media (max-width: 900px) {
+  .hero__status,
+  .btn--glass,
+  .hero__portrait-card,
+  .hero__float-badge,
+  .hero__corner-tag,
+  .about__media-frame,
+  .about__highlight-card,
+  .skills__filters,
+  .skill-card,
+  .tool-card,
+  .project-showcase,
+  .project-preview__pill,
+  .project-preview__live-hint,
+  .project-modal-backdrop,
+  .timeline-item__card,
+  .cert-card,
+  .contact__card,
+  .contact__details {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .hero__portrait-glow,
+  .about__media-glow,
+  .contact__glow,
+  .project-preview__orb {
+    display: none;
+  }
+}
+
+/* Light (Day) Mode Overrides — keeps dark mode 100% untouched */
+:root[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #e8eef7;
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.32);
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.52);
+}
+
+/* Navbar active link */
+:root[data-theme='light'] .navbar__link--active {
+  color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.28);
+}
+
+/* Hero */
+:root[data-theme='light'] .hero__status {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(37, 99, 235, 0.28);
+  color: #1e3a8a;
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme='light'] .btn--glass {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .btn--glass:hover {
+  background: #eef4ff;
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+:root[data-theme='light'] .hero__portrait-card,
+:root[data-theme='light'] .about__media-frame {
+  background: #ffffff;
+}
+
+:root[data-theme='light'] .hero__float-badge {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.22);
+}
+
+:root[data-theme='light'] .hero__corner-tag {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+}
+
+:root[data-theme='light'] .hero__meta {
+  border-top-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Section Dividers */
+:root[data-theme='light'] .section-block {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+/* About */
+:root[data-theme='light'] .about__paragraph:first-child {
+  color: #1e293b;
+}
+
+:root[data-theme='light'] .about__highlight-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.2);
+}
+
+:root[data-theme='light'] .about__highlight-card:hover {
+  background: #f8fbff;
+  border-color: rgba(37, 99, 235, 0.38);
+}
+
+/* Skills */
+:root[data-theme='light'] .skills__filters {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme='light'] .skills__filter-btn--active {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.3);
+}
+
+:root[data-theme='light'] .skill-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 14px 36px -24px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme='light'] .skill-card--featured {
+  background: linear-gradient(145deg, #ffffff 0%, #eef4ff 100%);
+  border-color: rgba(37, 99, 235, 0.26);
+}
+
+:root[data-theme='light'] .skill-card__count {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .skill-card__chip {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .skill-card__chip:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.38);
+  color: #1e3a8a;
+}
+
+/* Tools */
+:root[data-theme='light'] .tool-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme='light'] .tool-card__icon-wrap {
+  background: #f4f7fc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .tools__marquee {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] .tools__marquee-item {
+  color: #334155;
+}
+
+/* Creative Background */
+:root[data-theme='light'] .creative__list,
+:root[data-theme='light'] .creative-row {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme='light'] .creative-row::before {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.08) 0%,
+    rgba(79, 70, 229, 0.03) 45%,
+    transparent 100%
+  );
+}
+
+:root[data-theme='light'] .creative-row__index {
+  color: rgba(37, 99, 235, 0.35);
+}
+
+/* Projects */
+:root[data-theme='light'] .project-showcase {
+  background: #ffffff;
+  box-shadow: 0 22px 54px -26px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] .project-info__tech-chip {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.24);
+  color: #1e40af;
+}
+
+:root[data-theme='light'] .project-info__feature-item {
+  color: #1e293b;
+}
+
+:root[data-theme='light'] .project-modal {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme='light'] .project-modal__header {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .project-modal__close {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .project-modal__feature-card {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+/* Education */
+:root[data-theme='light'] .timeline-item__node {
+  background: #f4f7fc;
+}
+
+:root[data-theme='light'] .timeline-item__card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme='light'] .timeline-item--current .timeline-item__card {
+  border-color: rgba(37, 99, 235, 0.34);
+}
+
+:root[data-theme='light'] .timeline-item__badge {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .timeline-item__note {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+/* Certifications */
+:root[data-theme='light'] .cert-card {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.16);
+}
+
+/* Contact */
+:root[data-theme='light'] .contact__card {
+  background: linear-gradient(145deg, #ffffff 0%, #eef4ff 100%);
+  box-shadow: 0 22px 54px -26px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] .contact__details {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .contact__detail-item {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] .contact__copy-btn {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.28);
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .contact__status-pill {
+  color: #1e40af;
+}
+
+/* Footer */
+:root[data-theme='light'] .footer {
+  background: #edf2fa;
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .footer__top {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}

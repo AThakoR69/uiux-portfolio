@@ -14,6 +14,16 @@
       content="Anil Lolvadiya, UI/UX Designer, Figma, Visual Design, Motion Graphics, Ahmedabad, Portfolio, TravelSathi, Internship"
     />
     <meta name="theme-color" content="#050914" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anil Lolvadiya — UI/UX Designer | Visual Designer | Motion Graphics" />
     <meta

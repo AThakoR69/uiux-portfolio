@@ -83,21 +83,24 @@ export default function About() {
         }
       );
 
-      gsap.fromTo(
-        '.about__photo',
-        { scale: 1.16, yPercent: -4 },
-        {
-          scale: 1.1,
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.about__media-frame',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        }
-      );
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 960px)', () => {
+        gsap.fromTo(
+          '.about__photo',
+          { scale: 1.14, yPercent: -3 },
+          {
+            scale: 1.08,
+            yPercent: 3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.about__media-frame',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();

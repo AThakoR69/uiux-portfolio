@@ -51,28 +51,31 @@ export default function Hero() {
           0.78
         );
 
-      // Subtle scroll-linked parallax on photo & visual frame
-      gsap.to(photoRef.current, {
-        yPercent: 7,
-        scale: 1.09,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
+      // Subtle scroll-linked parallax on desktop only (keeps mobile scroll buttery smooth)
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 960px)', () => {
+        gsap.to(photoRef.current, {
+          yPercent: 7,
+          scale: 1.09,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
 
-      gsap.to(floatBadgeRef.current, {
-        y: -26,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
+        gsap.to(floatBadgeRef.current, {
+          y: -22,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
       });
     }, heroRef);
 

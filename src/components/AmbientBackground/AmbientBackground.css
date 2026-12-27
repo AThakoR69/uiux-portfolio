@@ -1,51 +1,69 @@
+/* Performance-optimized ambient background (no expensive CSS blur() or SVG grain filter) */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(circle at 18% 12%, #0d1a38 0%, #050914 52%, #03060f 100%);
+  contain: strict;
+  transform: translateZ(0);
+  background: radial-gradient(circle at 18% 12%, #0d1a38 0%, #050914 54%, #03060f 100%);
 }
 
 .ambient-bg__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
-  will-change: transform;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .ambient-bg__orb--blue {
-  width: clamp(360px, 46vw, 720px);
-  height: clamp(360px, 46vw, 720px);
-  top: -16%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0) 70%);
-  animation: orbDriftA 22s ease-in-out infinite;
+  width: clamp(460px, 58vw, 900px);
+  height: clamp(460px, 58vw, 900px);
+  top: -22%;
+  left: -14%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(37, 99, 235, 0.08) 38%,
+    rgba(37, 99, 235, 0) 70%
+  );
+  animation: orbDriftA 26s ease-in-out infinite;
 }
 
 .ambient-bg__orb--indigo {
-  width: clamp(320px, 42vw, 660px);
-  height: clamp(320px, 42vw, 660px);
-  top: 18%;
-  right: -12%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(99, 102, 241, 0) 70%);
-  animation: orbDriftB 26s ease-in-out infinite;
+  width: clamp(420px, 54vw, 840px);
+  height: clamp(420px, 54vw, 840px);
+  top: 14%;
+  right: -16%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(99, 102, 241, 0.06) 40%,
+    rgba(99, 102, 241, 0) 70%
+  );
+  animation: orbDriftB 30s ease-in-out infinite;
 }
 
 .ambient-bg__orb--cyan {
-  width: clamp(260px, 34vw, 540px);
-  height: clamp(260px, 34vw, 540px);
-  bottom: -18%;
-  left: 34%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 72%);
-  animation: orbDriftC 28s ease-in-out infinite;
+  width: clamp(360px, 46vw, 720px);
+  height: clamp(360px, 46vw, 720px);
+  bottom: -22%;
+  left: 30%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(56, 189, 248, 0.03) 42%,
+    rgba(56, 189, 248, 0) 72%
+  );
+  animation: orbDriftC 32s ease-in-out infinite;
 }
 
 .ambient-bg__grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(148, 179, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 179, 255, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(148, 179, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 179, 255, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 10%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 10%, transparent 80%);
@@ -54,12 +72,52 @@
 .ambient-bg__vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(2, 5, 14, 0.65) 100%);
+  background: radial-gradient(circle at 50% 45%, transparent 40%, rgba(2, 5, 14, 0.55) 100%);
 }
 
-.ambient-bg__grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+/* Disable continuous orb motion on mobile for buttery-smooth scrolling */
+@media (max-width: 768px) {
+  .ambient-bg__orb {
+    animation: none;
+  }
+}
+
+/* Light Mode Ambient Background */
+:root[data-theme='light'] .ambient-bg {
+  background: radial-gradient(circle at 18% 12%, #e6eeff 0%, #f4f7fc 55%, #edf2fa 100%);
+}
+
+:root[data-theme='light'] .ambient-bg__orb--blue {
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    rgba(59, 130, 246, 0) 72%
+  );
+}
+
+:root[data-theme='light'] .ambient-bg__orb--indigo {
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.12) 0%,
+    rgba(99, 102, 241, 0.03) 45%,
+    rgba(99, 102, 241, 0) 72%
+  );
+}
+
+:root[data-theme='light'] .ambient-bg__orb--cyan {
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.09) 0%,
+    rgba(14, 165, 233, 0) 72%
+  );
+}
+
+:root[data-theme='light'] .ambient-bg__grid {
+  background-image: linear-gradient(rgba(30, 64, 175, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 175, 0.05) 1px, transparent 1px);
+}
+
+:root[data-theme='light'] .ambient-bg__vignette {
+  background: none;
 }

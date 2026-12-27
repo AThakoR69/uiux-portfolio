@@ -9,7 +9,6 @@ export default function AmbientBackground() {
       <div className="ambient-bg__orb ambient-bg__orb--cyan" />
       <div className="ambient-bg__grid" />
       <div className="ambient-bg__vignette" />
-      <div className="ambient-bg__grain" />
     </div>
   );
 }

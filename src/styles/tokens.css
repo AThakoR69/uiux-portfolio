@@ -1,10 +1,14 @@
-/* Design Tokens — Deep Midnight Navy + Electric Blue + Subtle Indigo */
+/* Design Tokens — Deep Midnight Navy + Electric Blue + Subtle Indigo (Dark Mode Default) */
 :root {
+  color-scheme: dark;
+
   /* Surfaces */
   --bg-midnight: #050914;
   --bg-elevated: #0a1124;
-  --bg-surface: rgba(11, 20, 42, 0.58);
-  --bg-surface-strong: rgba(8, 15, 32, 0.82);
+  --bg-surface: rgba(11, 20, 42, 0.72);
+  --bg-surface-strong: rgba(8, 15, 32, 0.92);
+  --navbar-bg-scrolled: rgba(5, 9, 20, 0.94);
+  --drawer-bg: #060b18;
 
   /* Accents */
   --accent-blue: #3b82f6;
@@ -16,12 +20,12 @@
   /* Typography */
   --text-primary: #f8fafc;
   --text-secondary: #a8b6cc;
-  --text-muted: #6e809e;
+  --text-muted: #7a8cab;
 
   /* Borders & Lines */
   --border-subtle: rgba(148, 179, 255, 0.14);
-  --border-hover: rgba(96, 165, 250, 0.42);
-  --border-glass: rgba(125, 166, 255, 0.2);
+  --border-hover: rgba(96, 165, 250, 0.44);
+  --border-glass: rgba(125, 166, 255, 0.22);
 
   /* Gradients */
   --grad-accent: linear-gradient(125deg, #60a5fa 0%, #3b82f6 48%, #6366f1 100%);
@@ -34,8 +38,8 @@
   );
 
   /* Shadows */
-  --shadow-glow: 0 12px 40px -10px rgba(59, 130, 246, 0.45);
-  --shadow-card: 0 32px 80px -24px rgba(2, 6, 18, 0.88),
+  --shadow-glow: 0 12px 34px -10px rgba(59, 130, 246, 0.42);
+  --shadow-card: 0 24px 60px -24px rgba(2, 6, 18, 0.85),
     0 0 0 1px rgba(125, 166, 255, 0.14);
 
   /* Fonts */
@@ -54,4 +58,43 @@
   /* Transitions */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Light (Day) Mode Tokens */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-midnight: #f4f7fc;
+  --bg-elevated: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-strong: #ffffff;
+  --navbar-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --drawer-bg: #f8fafc;
+
+  --accent-blue: #2563eb;
+  --accent-blue-bright: #1d4ed8;
+  --accent-blue-deep: #1e40af;
+  --accent-indigo: #4f46e5;
+  --accent-cyan: #0284c7;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52637a;
+
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-hover: rgba(37, 99, 235, 0.45);
+  --border-glass: rgba(37, 99, 235, 0.24);
+
+  --grad-accent: linear-gradient(125deg, #1d4ed8 0%, #2563eb 48%, #4f46e5 100%);
+  --grad-button: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #4f46e5 100%);
+  --grad-border: linear-gradient(
+    145deg,
+    rgba(37, 99, 235, 0.42) 0%,
+    rgba(79, 70, 229, 0.2) 45%,
+    rgba(15, 23, 42, 0.08) 100%
+  );
+
+  --shadow-glow: 0 12px 30px -10px rgba(37, 99, 235, 0.34);
+  --shadow-card: 0 20px 50px -24px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
 }
