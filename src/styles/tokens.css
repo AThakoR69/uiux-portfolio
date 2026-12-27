@@ -1,0 +1,57 @@
+/* Design Tokens — Deep Midnight Navy + Electric Blue + Subtle Indigo */
+:root {
+  /* Surfaces */
+  --bg-midnight: #050914;
+  --bg-elevated: #0a1124;
+  --bg-surface: rgba(11, 20, 42, 0.58);
+  --bg-surface-strong: rgba(8, 15, 32, 0.82);
+
+  /* Accents */
+  --accent-blue: #3b82f6;
+  --accent-blue-bright: #60a5fa;
+  --accent-blue-deep: #1d4ed8;
+  --accent-indigo: #6366f1;
+  --accent-cyan: #38bdf8;
+
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-secondary: #a8b6cc;
+  --text-muted: #6e809e;
+
+  /* Borders & Lines */
+  --border-subtle: rgba(148, 179, 255, 0.14);
+  --border-hover: rgba(96, 165, 250, 0.42);
+  --border-glass: rgba(125, 166, 255, 0.2);
+
+  /* Gradients */
+  --grad-accent: linear-gradient(125deg, #60a5fa 0%, #3b82f6 48%, #6366f1 100%);
+  --grad-button: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #6366f1 100%);
+  --grad-border: linear-gradient(
+    145deg,
+    rgba(96, 165, 250, 0.55) 0%,
+    rgba(99, 102, 241, 0.22) 45%,
+    rgba(15, 23, 42, 0.1) 100%
+  );
+
+  /* Shadows */
+  --shadow-glow: 0 12px 40px -10px rgba(59, 130, 246, 0.45);
+  --shadow-card: 0 32px 80px -24px rgba(2, 6, 18, 0.88),
+    0 0 0 1px rgba(125, 166, 255, 0.14);
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1260px;
+  --nav-height: 78px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
